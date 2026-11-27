@@ -218,3 +218,39 @@ html.table-density-compact .crm-table-cell {
   .lux-btn, .lux-lift { transition: none; }
   .lux-btn:hover, .lux-lift:hover { transform: none; box-shadow: none; }
 }
+
+/* NyxAerial phone layout: two-row header, no dangling link words, no sideways scroll. */
+@media (max-width: 680px) {
+  header > div {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    min-height: 64px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 8px;
+  }
+  header a, header span { white-space: nowrap; }
+  header > div > :last-child {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+  header > div > :last-child a {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 13.5px !important;
+  }
+  footer a { white-space: nowrap; }
+  footer p { flex-wrap: wrap; row-gap: 8px; }
+}
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+@media (max-width: 680px) {
+  .lux-fieldlog-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+}

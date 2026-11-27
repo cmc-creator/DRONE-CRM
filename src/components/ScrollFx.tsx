@@ -20,7 +20,14 @@ export default function ScrollFx() {
       { threshold: 0.1 }
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    // Safety net: nothing stays invisible if the observer is interrupted.
+    const fallback = setTimeout(() => {
+      els.forEach((el) => el.classList.add("lux-in"));
+    }, 1800);
+    return () => {
+      io.disconnect();
+      clearTimeout(fallback);
+    };
   }, []);
   return null;
 }

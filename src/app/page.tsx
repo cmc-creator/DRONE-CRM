@@ -105,7 +105,7 @@ export default function LandingPage() {
           </div>
           <div>
             {FIELD_LOG.map((j) => (
-              <div key={j.id} style={{ display: "grid", gridTemplateColumns: "76px 1.4fr 1fr 1fr auto", gap: 16, alignItems: "center", padding: "15px 0", borderTop: `1px solid ${LINE}` }}>
+              <div className="lux-fieldlog-row" key={j.id} style={{ display: "grid", gridTemplateColumns: "76px 1.4fr 1fr 1fr auto", gap: 16, alignItems: "center", padding: "15px 0", borderTop: `1px solid ${LINE}` }}>
                 <span style={{ fontFamily: "monospace", fontSize: 13, fontWeight: 700, color: ACCENT }}>{j.id}</span>
                 <span style={{ fontSize: 15, fontWeight: 600, color: INK }}>{j.client}</span>
                 <span style={{ fontSize: 14 }}>{j.type}</span>
