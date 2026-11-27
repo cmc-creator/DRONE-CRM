@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
+import ScrollFx from "@/components/ScrollFx";
 
-const INK = "#1E2732";
-const BODY = "#4B5769";
-const PAPER = "#FAF7F2";
-const LINE = "#E3DED4";
-const ACCENT = "#C75B26";
-const CHARCOAL = "#20262E";
+const INK = "#F4EFE6";
+const BODY = "#A9B1BC";
+const PAPER = "#0A0C0F";
+const LINE = "#262C36";
+const ACCENT = "#C9A24E";
+const CHARCOAL = "#10141B";
 
 const TIERS = [
   {
@@ -102,12 +103,12 @@ export default function PricingPage() {
       <header style={{ borderBottom: `1px solid ${LINE}`, background: PAPER }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 clamp(1rem,4vw,2rem)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <div style={{ width: 34, height: 34, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
+            <div style={{ width: 34, height: 34, background: ACCENT, color: "#181206", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
             <span style={{ fontWeight: 800, fontSize: 16, color: INK }}>NyxAerial</span>
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <Link href="/quote" style={{ fontSize: 14, fontWeight: 500, padding: "8px 14px", color: BODY, textDecoration: "none" }}>Get a Quote</Link>
-            <Link href="/login" style={{ fontSize: 14, fontWeight: 700, padding: "9px 18px", background: ACCENT, color: "#fff", textDecoration: "none", borderRadius: 4 }}>Log In</Link>
+            <Link className="lux-btn" href="/login" style={{ fontSize: 14, fontWeight: 700, padding: "9px 18px", background: ACCENT, color: "#181206", textDecoration: "none", borderRadius: 4 }}>Log In</Link>
           </div>
         </div>
       </header>
@@ -131,7 +132,7 @@ export default function PricingPage() {
         {/* Tiers: editorial columns */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 0, borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, marginBottom: 72 }}>
           {TIERS.map((tier) => (
-            <div key={tier.name} style={{ padding: "34px 30px 38px", borderLeft: `1px solid ${LINE}`, borderTop: tier.popular ? `3px solid ${ACCENT}` : "3px solid transparent", background: tier.popular ? "#fff" : "transparent", display: "flex", flexDirection: "column" }}>
+            <div className="lux-lift" key={tier.name} style={{ padding: "34px 30px 38px", borderLeft: `1px solid ${LINE}`, borderTop: tier.popular ? `3px solid ${ACCENT}` : "3px solid transparent", background: tier.popular ? "#12161E" : "transparent", display: "flex", flexDirection: "column" }}>
               {tier.popular && (
                 <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.16em", color: ACCENT, margin: "0 0 10px" }}>MOST POPULAR</p>
               )}
@@ -149,7 +150,7 @@ export default function PricingPage() {
                   </li>
                 ))}
               </ul>
-              <a href={tier.ctaHref} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 20px", borderRadius: 4, fontWeight: 700, fontSize: 14, textDecoration: "none", background: tier.popular ? ACCENT : "transparent", color: tier.popular ? "#fff" : INK, border: tier.popular ? `1px solid ${ACCENT}` : `1px solid ${INK}` }}>
+              <a href={tier.ctaHref} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 20px", borderRadius: 4, fontWeight: 700, fontSize: 14, textDecoration: "none", background: tier.popular ? ACCENT : "transparent", color: tier.popular ? "#181206" : INK, border: tier.popular ? `1px solid ${ACCENT}` : `1px solid ${INK}` }}>
                 {tier.cta} <ArrowRight style={{ width: 15, height: 15 }} />
               </a>
             </div>
@@ -157,7 +158,7 @@ export default function PricingPage() {
         </div>
 
         {/* White-label setup fee */}
-        <div style={{ background: "#fff", border: `1px solid ${LINE}`, padding: "clamp(1.75rem,4vw,2.5rem)", marginBottom: 72, display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
+        <div className="lux-lift" style={{ background: "#12161E", border: `1px solid ${LINE}`, padding: "clamp(1.75rem,4vw,2.5rem)", marginBottom: 72, display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ maxWidth: 560 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: INK, margin: "0 0 8px" }}>White-Label Setup Fee</h2>
             <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>
@@ -218,12 +219,12 @@ export default function PricingPage() {
       {/* CTA */}
       <section style={{ background: CHARCOAL, color: "#F3EFE7" }}>
         <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(3rem,6vw,4rem) clamp(1rem,4vw,2rem)", textAlign: "center" }}>
-          <h2 style={{ fontSize: "clamp(1.7rem,3.6vw,2.4rem)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", margin: "0 0 12px" }}>Ready to launch?</h2>
+          <h2 style={{ fontSize: "clamp(1.7rem,3.6vw,2.4rem)", fontWeight: 900, letterSpacing: "-0.02em", color: "#F4EFE6", margin: "0 0 12px" }}>Ready to launch?</h2>
           <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "rgba(243,239,231,0.75)", margin: "0 auto 30px", maxWidth: 460 }}>
             Email us and we will have your instance configured within 48 hours.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="mailto:ops@nyxaerial.com?subject=I%27m interested in NyxAerial" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}>
+            <a href="mailto:ops@nyxaerial.com?subject=I%27m interested in NyxAerial" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#181206", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}>
               Get Started <ArrowRight style={{ width: 16, height: 16 }} />
             </a>
             <Link href="/quote" style={{ display: "inline-flex", alignItems: "center", fontWeight: 600, fontSize: 15, padding: "13px 28px", borderRadius: 4, color: "#fff", border: "1px solid rgba(255,255,255,0.45)", textDecoration: "none" }}>
@@ -244,6 +245,7 @@ export default function PricingPage() {
           </p>
         </div>
       </footer>
+      <ScrollFx />
     </div>
   );
 }

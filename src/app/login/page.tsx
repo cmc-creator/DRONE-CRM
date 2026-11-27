@@ -5,12 +5,12 @@ import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
-const INK = "#1E2732";
-const BODY = "#4B5769";
-const PAPER = "#FAF7F2";
-const LINE = "#E3DED4";
-const ACCENT = "#C75B26";
-const CHARCOAL = "#20262E";
+const INK = "#F4EFE6";
+const BODY = "#A9B1BC";
+const PAPER = "#0A0C0F";
+const LINE = "#262C36";
+const ACCENT = "#C9A24E";
+const CHARCOAL = "#10141B";
 
 function LoginForm() {
   const router = useRouter();
@@ -63,19 +63,20 @@ function LoginForm() {
       {/* -- LEFT PANEL: construction aerial with scrim band -- */}
       <div className="hidden lg:block lg:w-[58%] relative overflow-hidden">
         <img
+          className="lux-kenburns"
           src="/images/login-construction.jpg"
           alt="Aerial view of a construction site"
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
         />
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, background: CHARCOAL, color: "#F3EFE7", padding: "34px 44px 30px" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, background: CHARCOAL, color: "#F3EFE7", padding: "34px 44px 30px", borderTop: "1px solid rgba(201,162,78,0.35)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-            <div style={{ width: 36, height: 36, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17, borderRadius: 4 }}>N</div>
+            <div style={{ width: 36, height: 36, background: ACCENT, color: "#181206", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17, borderRadius: 4 }}>N</div>
             <div style={{ lineHeight: 1.15 }}>
-              <div style={{ fontWeight: 800, fontSize: 17, color: "#fff", letterSpacing: "0.04em" }}>NyxAerial</div>
+              <div style={{ fontWeight: 800, fontSize: 17, color: "#F4EFE6", letterSpacing: "0.04em" }}>NyxAerial</div>
               <div style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(243,239,231,0.55)" }}>Command &amp; Control</div>
             </div>
           </div>
-          <h1 style={{ fontSize: 34, fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: "#fff", margin: "0 0 8px" }}>
+          <h1 style={{ fontSize: 34, fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: "#F4EFE6", margin: "0 0 8px" }}>
             Eyes in the Sky. Boots on the Ground.
           </h1>
           <p style={{ fontSize: 12.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(243,239,231,0.55)", margin: "0 0 24px" }}>
@@ -88,7 +89,7 @@ function LoginForm() {
               { value: "FAA", label: "Part 107 Certified" },
             ].map((stat, i) => (
               <div key={stat.label} style={{ paddingLeft: i === 0 ? 0 : 22, marginLeft: i === 0 ? 0 : 22, borderLeft: i === 0 ? "none" : "1px solid rgba(255,255,255,0.16)" }}>
-                <div style={{ fontSize: 22, fontWeight: 900, color: "#fff", lineHeight: 1.1 }}>{stat.value}</div>
+                <div style={{ fontSize: 22, fontWeight: 900, color: "#F4EFE6", lineHeight: 1.1 }}>{stat.value}</div>
                 <div style={{ fontSize: 11.5, color: "rgba(243,239,231,0.55)", marginTop: 2 }}>{stat.label}</div>
               </div>
             ))}
@@ -101,13 +102,13 @@ function LoginForm() {
 
         {/* Mobile wordmark */}
         <div className="lg:hidden flex items-center gap-3 p-8 pb-0">
-          <div style={{ width: 36, height: 36, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17, borderRadius: 4 }}>N</div>
+          <div style={{ width: 36, height: 36, background: ACCENT, color: "#181206", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17, borderRadius: 4 }}>N</div>
           <span style={{ fontWeight: 800, fontSize: 17, color: INK }}>NyxAerial</span>
         </div>
 
         {/* Form area */}
         <div className="flex-1 flex items-center justify-center px-8 py-12">
-          <div className="w-full max-w-sm" style={{ background: "#fff", border: `1px solid ${LINE}`, borderRadius: 8, padding: "34px 32px" }}>
+          <div className="w-full max-w-sm lux-rise" style={{ background: "#12161E", border: `1px solid ${LINE}`, borderRadius: 8, padding: "34px 32px" }}>
 
             <div className="mb-8">
               <h2 style={{ fontSize: 26, fontWeight: 900, letterSpacing: "-0.02em", color: INK, margin: "0 0 6px" }}>
@@ -122,9 +123,9 @@ function LoginForm() {
               <div
                 className="text-sm rounded px-4 py-3 mb-6 flex items-center gap-2"
                 style={{
-                  background: "rgba(179,38,30,0.06)",
-                  border: "1px solid rgba(179,38,30,0.3)",
-                  color: "#B3261E",
+                  background: "rgba(229,115,107,0.10)",
+                  border: "1px solid rgba(229,115,107,0.4)",
+                  color: "#E5736B",
                 }}
               >
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -154,7 +155,7 @@ function LoginForm() {
                   className="w-full px-4 py-3 rounded text-sm outline-none"
                   placeholder="you@nyxaerial.com"
                   style={{
-                    background: "#fff",
+                    background: "#12161E",
                     border: `1px solid ${LINE}`,
                     color: INK,
                   }}
@@ -180,7 +181,7 @@ function LoginForm() {
                   className="w-full px-4 py-3 rounded text-sm outline-none"
                   placeholder="••••••••"
                   style={{
-                    background: "#fff",
+                    background: "#12161E",
                     border: `1px solid ${LINE}`,
                     color: INK,
                   }}
@@ -191,10 +192,10 @@ function LoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 rounded text-sm font-bold flex items-center justify-center gap-2"
+                className="w-full py-3 rounded text-sm font-bold flex items-center justify-center gap-2 lux-btn"
                 style={{
-                  background: loading ? "rgba(199,91,38,0.45)" : ACCENT,
-                  color: "#fff",
+                  background: loading ? "rgba(201,162,78,0.45)" : ACCENT,
+                  color: "#181206",
                   cursor: loading ? "not-allowed" : "pointer",
                   border: "none",
                 }}

@@ -6,7 +6,7 @@ import { Providers } from "@/components/providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const viewport: Viewport = {
-  themeColor: "#00d4ff",
+  themeColor: "#0A0C0F",
   width: "device-width",
   initialScale: 1,
   minimumScale: 1,
@@ -44,7 +44,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="NyxAerial" />
-        <meta name="theme-color" content="#00d4ff" />
+        <meta name="theme-color" content="#0A0C0F" />
       </head>
       <body className={inter.className}>
         <Providers>{children}</Providers>

@@ -4,11 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 
-const INK = "#1E2732";
-const BODY = "#4B5769";
-const PAPER = "#FAF7F2";
-const LINE = "#E3DED4";
-const ACCENT = "#C75B26";
+const INK = "#F4EFE6";
+const BODY = "#A9B1BC";
+const PAPER = "#0A0C0F";
+const LINE = "#262C36";
+const ACCENT = "#C9A24E";
 
 const SERVICE_TYPES = [
   "Real Estate Photography",
@@ -106,7 +106,7 @@ export default function QuotePage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 34, height: 34, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
+          <div style={{ width: 34, height: 34, background: ACCENT, color: "#181206", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
           <div>
             <p style={{ margin: 0, fontSize: 15, fontWeight: 800, color: INK, lineHeight: 1.15 }}>
               NyxAerial
@@ -132,7 +132,7 @@ export default function QuotePage() {
           /* -- Success state -- */
           <div
             style={{
-              background: "#fff",
+              background: "#12161E",
               border: `1px solid ${LINE}`,
               borderRadius: 8,
               padding: "48px 40px",
@@ -168,7 +168,7 @@ export default function QuotePage() {
               style={{
                 display: "inline-block",
                 background: ACCENT,
-                color: "#fff",
+                color: "#181206",
                 fontWeight: 700,
                 padding: "12px 28px",
                 borderRadius: 4,
@@ -203,7 +203,7 @@ export default function QuotePage() {
             <form
               onSubmit={handleSubmit}
               style={{
-                background: "#fff",
+                background: "#12161E",
                 border: `1px solid ${LINE}`,
                 borderRadius: 8,
                 padding: "32px",
@@ -330,15 +330,16 @@ export default function QuotePage() {
               </Field>
 
               {error && (
-                <p style={{ color: "#B3261E", fontSize: 14, margin: 0 }}>{error}</p>
+                <p style={{ color: "#E5736B", fontSize: 14, margin: 0 }}>{error}</p>
               )}
 
               <button
+                className="lux-btn"
                 type="submit"
                 disabled={submitting}
                 style={{
-                  background: submitting ? "rgba(199,91,38,0.45)" : ACCENT,
-                  color: "#fff",
+                  background: submitting ? "rgba(201,162,78,0.45)" : ACCENT,
+                  color: "#181206",
                   border: "none",
                   borderRadius: 4,
                   padding: "14px 28px",
@@ -405,7 +406,7 @@ function Field({
         }}
       >
         {label}
-        {required && <span style={{ color: "#B3261E", marginLeft: 2 }}>*</span>}
+        {required && <span style={{ color: "#E5736B", marginLeft: 2 }}>*</span>}
       </span>
       {children}
     </label>
@@ -413,11 +414,11 @@ function Field({
 }
 
 const inputStyle: React.CSSProperties = {
-  background: "#fff",
-  border: "1px solid #E3DED4",
+  background: "#12161E",
+  border: "1px solid #262C36",
   borderRadius: 4,
   padding: "10px 14px",
-  color: "#1E2732",
+  color: "#F4EFE6",
   fontSize: 14,
   outline: "none",
   width: "100%",

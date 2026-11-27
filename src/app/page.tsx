@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
+import ScrollFx from "@/components/ScrollFx";
 
-const INK = "#1E2732";
-const BODY = "#4B5769";
-const PAPER = "#FAF7F2";
-const LINE = "#E3DED4";
-const ACCENT = "#C75B26";
-const CHARCOAL = "#20262E";
+const INK = "#F4EFE6";
+const BODY = "#A9B1BC";
+const PAPER = "#0A0C0F";
+const LINE = "#262C36";
+const ACCENT = "#C9A24E";
+const CHARCOAL = "#10141B";
 
 const FIELD_LOG = [
   { id: "J-1041", client: "Lakeside Realty", type: "Real Estate", pilot: "R. Chen", status: "In Flight" },
@@ -53,7 +54,7 @@ export default function LandingPage() {
       <header style={{ borderBottom: `1px solid ${LINE}`, background: PAPER, position: "sticky", top: 0, zIndex: 50 }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 clamp(1rem,4vw,2.5rem)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 34, height: 34, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
+            <div style={{ width: 34, height: 34, background: ACCENT, color: "#181206", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
             <div style={{ lineHeight: 1.1 }}>
               <span style={{ fontWeight: 800, fontSize: 16, color: INK }}>NyxAerial</span>
               <span style={{ fontSize: 12, color: BODY, marginLeft: 7 }}>by NyxCollective</span>
@@ -63,25 +64,25 @@ export default function LandingPage() {
             <Link href="/pricing" style={{ fontSize: 14, fontWeight: 500, padding: "8px 14px", color: BODY, textDecoration: "none" }}>Pricing</Link>
             <Link href="/quote" style={{ fontSize: 14, fontWeight: 500, padding: "8px 14px", color: BODY, textDecoration: "none" }}>Get a Quote</Link>
             <Link href="/login" style={{ fontSize: 14, fontWeight: 600, padding: "8px 14px", color: INK, textDecoration: "none" }}>Sign In</Link>
-            <Link href="/signup" style={{ fontSize: 14, fontWeight: 700, padding: "9px 18px", background: ACCENT, color: "#fff", textDecoration: "none", borderRadius: 4 }}>Request Access</Link>
+            <Link className="lux-btn" href="/signup" style={{ fontSize: 14, fontWeight: 700, padding: "9px 18px", background: ACCENT, color: "#181206", textDecoration: "none", borderRadius: 4 }}>Request Access</Link>
           </nav>
         </div>
       </header>
 
       {/* Hero: full-bleed aerial photo, copy panel low-left */}
-      <section style={{ position: "relative", minHeight: "86vh", display: "flex", alignItems: "flex-end" }}>
-        <img src="/images/hero-neighborhood.jpg" alt="Aerial view of a housing subdivision" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      <section style={{ position: "relative", minHeight: "86vh", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
+        <img className="lux-kenburns" src="/images/hero-neighborhood.jpg" alt="Aerial view of a housing subdivision" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         <div style={{ position: "relative", width: "100%", maxWidth: 1240, margin: "0 auto", padding: "clamp(2rem,5vw,4rem) clamp(1rem,4vw,2.5rem)" }}>
-          <div style={{ background: CHARCOAL, color: "#F3EFE7", maxWidth: 620, padding: "clamp(1.75rem,4vw,2.75rem)" }}>
-            <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#E8A87C", margin: "0 0 18px" }}>FOR FAA PART 107 DRONE OPERATORS</p>
-            <h1 style={{ fontSize: "clamp(2.2rem,4.6vw,3.6rem)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 18px", color: "#fff" }}>
+          <div className="lux-rise" style={{ background: CHARCOAL, color: "#F3EFE7", maxWidth: 620, padding: "clamp(1.75rem,4vw,2.75rem)", border: "1px solid rgba(201,162,78,0.35)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#E3C078", margin: "0 0 18px" }}>FOR FAA PART 107 DRONE OPERATORS</p>
+            <h1 style={{ fontSize: "clamp(2.2rem,4.6vw,3.6rem)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 18px", color: "#F4EFE6" }}>
               The office for people who work in the sky.
             </h1>
             <p style={{ fontSize: "clamp(1rem,1.6vw,1.13rem)", lineHeight: 1.7, margin: "0 0 28px", color: "rgba(243,239,231,0.82)" }}>
               NyxAerial runs the ground side of your drone business: jobs, pilots, compliance, and invoices. The only thing on your mind at takeoff is the flight.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-              <Link href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 4, textDecoration: "none" }}>
+              <Link className="lux-btn" href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#181206", fontWeight: 700, fontSize: 15, padding: "13px 26px", borderRadius: 4, textDecoration: "none" }}>
                 Request Access <ArrowRight style={{ width: 16, height: 16 }} />
               </Link>
               <Link href="/pricing" style={{ display: "inline-flex", alignItems: "center", fontWeight: 600, fontSize: 15, padding: "13px 26px", borderRadius: 4, color: "#fff", border: "1px solid rgba(255,255,255,0.45)", textDecoration: "none" }}>
@@ -96,7 +97,7 @@ export default function LandingPage() {
       </section>
 
       {/* Field log */}
-      <section style={{ background: "#fff", borderBottom: `1px solid ${LINE}` }}>
+      <section data-reveal style={{ background: "#12161E", borderBottom: `1px solid ${LINE}` }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(2.5rem,5vw,4rem) clamp(1rem,4vw,2.5rem)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
             <h2 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: 0 }}>FROM THE FIELD LOG</h2>
@@ -117,7 +118,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features: editorial numbered list */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(3.5rem,7vw,6rem) clamp(1rem,4vw,2.5rem)" }}>
+      <section data-reveal style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(3.5rem,7vw,6rem) clamp(1rem,4vw,2.5rem)" }}>
         <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: "0 0 14px" }}>01 - THE PLATFORM</p>
         <h2 style={{ fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: INK, margin: "0 0 18px", maxWidth: 720 }}>
           Paperwork before propellers. Handled.
@@ -136,7 +137,7 @@ export default function LandingPage() {
       </section>
 
       {/* Flow: quote to paid */}
-      <section style={{ background: "#fff", borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
+      <section data-reveal style={{ background: "#12161E", borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}` }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(3.5rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem)" }}>
           <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: "0 0 14px" }}>02 - HOW A JOB MOVES</p>
           <h2 style={{ fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: INK, margin: "0 0 40px" }}>
@@ -160,7 +161,7 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials: pull quotes */}
-      <section style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(3.5rem,7vw,6rem) clamp(1rem,4vw,2.5rem)" }}>
+      <section data-reveal style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(3.5rem,7vw,6rem) clamp(1rem,4vw,2.5rem)" }}>
         <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: "0 0 14px" }}>03 - FROM OPERATORS</p>
         <h2 style={{ fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: INK, margin: "0 0 16px" }}>
           Word from the field.
@@ -184,7 +185,7 @@ export default function LandingPage() {
       </section>
 
       {/* Who it is for */}
-      <section style={{ background: "#fff", borderTop: `1px solid ${LINE}` }}>
+      <section data-reveal style={{ background: "#12161E", borderTop: `1px solid ${LINE}` }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(3.5rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem)" }}>
           <p style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: "0 0 14px" }}>04 - WHO IT IS FOR</p>
           <h2 style={{ fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: INK, margin: "0 0 14px" }}>
@@ -218,14 +219,14 @@ export default function LandingPage() {
         <img src="/images/cta-desert.jpg" alt="Aerial view of desert survey land" style={{ display: "block", width: "100%", height: 220, objectFit: "cover" }} />
         <div style={{ background: CHARCOAL, color: "#F3EFE7" }}>
           <div style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(3rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem)", textAlign: "center" }}>
-            <h2 style={{ fontSize: "clamp(1.9rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: "#fff", margin: "0 0 16px" }}>
+            <h2 style={{ fontSize: "clamp(1.9rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: "#F4EFE6", margin: "0 0 16px" }}>
               Spend less time at the desk. More time in the air.
             </h2>
             <p style={{ fontSize: 16, lineHeight: 1.7, color: "rgba(243,239,231,0.75)", maxWidth: 520, margin: "0 auto 32px" }}>
               Send a request and your account is live within 24 hours, with your roster and rates already in it.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}>
+              <Link className="lux-btn" href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#181206", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}>
                 Request Access <ArrowRight style={{ width: 16, height: 16 }} />
               </Link>
               <Link href="/pricing" style={{ display: "inline-flex", alignItems: "center", fontWeight: 600, fontSize: 15, padding: "13px 28px", borderRadius: 4, color: "#fff", border: "1px solid rgba(255,255,255,0.45)", textDecoration: "none" }}>
@@ -253,6 +254,7 @@ export default function LandingPage() {
           <p style={{ margin: 0 }}>Photos: construction aerial, City of Cologne open data (dl-de/by-2-0), via Wikimedia Commons; desert aerial, ESO (CC BY 4.0), via Wikimedia Commons; subdivision aerial, CC0, via Wikimedia Commons.</p>
         </div>
       </footer>
+      <ScrollFx />
     </div>
   );
 }

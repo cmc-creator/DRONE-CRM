@@ -200,3 +200,21 @@ html.table-density-compact .crm-table-cell {
 .crm-table .sticky.left-0 {
   box-shadow: 8px 0 12px rgba(0, 0, 0, 0.18);
 }
+
+/* NyxAerial marketing pages: dark luxury motion (added 2026-11-27) */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); }
+[data-reveal].lux-in { opacity: 1; transform: none; }
+.lux-rise { animation: luxRise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@keyframes luxRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.lux-kenburns { animation: luxKenburns 26s ease-in-out infinite alternate; }
+@keyframes luxKenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
+.lux-btn { transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease; }
+.lux-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(201, 162, 78, 0.35); filter: brightness(1.06); }
+.lux-lift { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.lux-lift:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5); }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .lux-rise, .lux-kenburns { animation: none; }
+  .lux-btn, .lux-lift { transition: none; }
+  .lux-btn:hover, .lux-lift:hover { transform: none; box-shadow: none; }
+}
