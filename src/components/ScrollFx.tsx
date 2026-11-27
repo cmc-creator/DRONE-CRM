@@ -20,6 +20,17 @@ export default function ScrollFx() {
       { threshold: 0.1 }
     );
     els.forEach((el) => io.observe(el));
+    const fill = document.querySelector(".lux-progress-fill") as HTMLElement | null;
+    let onScroll: (() => void) | null = null;
+    if (fill) {
+      onScroll = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        fill.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
     // Safety net: nothing stays invisible if the observer is interrupted.
     const fallback = setTimeout(() => {
       els.forEach((el) => el.classList.add("lux-in"));
@@ -27,6 +38,7 @@ export default function ScrollFx() {
     return () => {
       io.disconnect();
       clearTimeout(fallback);
+      if (onScroll) window.removeEventListener("scroll", onScroll);
     };
   }, []);
   return null;

@@ -254,3 +254,51 @@ html.table-density-compact .crm-table-cell {
     row-gap: 4px;
   }
 }
+
+/* NyxAerial landing: extra motion and visuals (added 2026-11-27) */
+.lux-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 80; }
+.lux-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8a6d2f, #C9A24E, #E3C078); }
+.lux-grain { position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
+.lux-heroglow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(620px 320px at 78% 16%, rgba(201, 162, 78, 0.17), transparent 62%); animation: luxDrift 11s ease-in-out infinite alternate; }
+@keyframes luxDrift { from { transform: translate3d(-2%, -1%, 0); } to { transform: translate3d(2.5%, 2%, 0); } }
+.lux-shimmer { background: linear-gradient(100deg, #C9A24E 20%, #F4E3B2 42%, #C9A24E 62%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; animation: luxShineMove 5.5s linear infinite; }
+@keyframes luxShineMove { to { background-position: -220% 0; } }
+.lux-stagger > * { opacity: 0; animation: luxRise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+.lux-stagger > *:nth-child(2) { animation-delay: 0.12s; }
+.lux-stagger > *:nth-child(3) { animation-delay: 0.24s; }
+.lux-stagger > *:nth-child(4) { animation-delay: 0.38s; }
+.lux-stagger > *:nth-child(5) { animation-delay: 0.52s; }
+.lux-pulse { width: 8px; height: 8px; border-radius: 50%; background: #C9A24E; display: inline-block; flex: none; animation: luxPulse 1.6s ease-in-out infinite; }
+@keyframes luxPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 78, 0.55); } 50% { box-shadow: 0 0 0 6px rgba(201, 162, 78, 0); } }
+[data-reveal].lux-in .lux-fieldlog-row, [data-reveal].lux-in .lux-feat { animation: luxRowIn 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+[data-reveal].lux-in .lux-fieldlog-row:nth-child(2), [data-reveal].lux-in .lux-feat:nth-child(2) { animation-delay: 0.07s; }
+[data-reveal].lux-in .lux-fieldlog-row:nth-child(3), [data-reveal].lux-in .lux-feat:nth-child(3) { animation-delay: 0.14s; }
+[data-reveal].lux-in .lux-fieldlog-row:nth-child(4), [data-reveal].lux-in .lux-feat:nth-child(4) { animation-delay: 0.21s; }
+[data-reveal].lux-in .lux-feat:nth-child(5) { animation-delay: 0.28s; }
+[data-reveal].lux-in .lux-feat:nth-child(6) { animation-delay: 0.35s; }
+[data-reveal].lux-in .lux-feat:nth-child(7) { animation-delay: 0.42s; }
+[data-reveal].lux-in .lux-feat:nth-child(8) { animation-delay: 0.49s; }
+@keyframes luxRowIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lux-feat { transition: transform 0.35s ease, background 0.35s ease; }
+.lux-feat:hover { transform: translateX(6px); background: rgba(255, 255, 255, 0.02); }
+.lux-route { position: relative; height: 2px; background-image: linear-gradient(90deg, rgba(201, 162, 78, 0.55) 55%, transparent 45%); background-size: 14px 2px; background-repeat: repeat-x; animation: luxDash 1.1s linear infinite; }
+@keyframes luxDash { to { background-position-x: 14px; } }
+.lux-route-dot { position: absolute; top: 50%; left: 0; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #E3C078; box-shadow: 0 0 10px 2px rgba(227, 192, 120, 0.65); animation: luxTravel 7s linear infinite; }
+@keyframes luxTravel { 0% { left: 0; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+.lux-star { animation: luxTwinkle 2.8s ease-in-out infinite; }
+@keyframes luxTwinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.76); opacity: 0.6; } }
+.lux-shine { position: relative; overflow: hidden; }
+.lux-shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(227, 192, 120, 0.13) 50%, transparent 60%); transform: translateX(-120%); transition: transform 0.8s ease; pointer-events: none; }
+.lux-shine:hover::after { transform: translateX(120%); }
+.lux-glow { position: relative; }
+.lux-glow::before { content: ""; position: absolute; inset: -12% 12%; background: radial-gradient(ellipse at center, rgba(201, 162, 78, 0.15), transparent 65%); animation: luxGlowPulse 7s ease-in-out infinite; pointer-events: none; }
+.lux-glow > * { position: relative; }
+@keyframes luxGlowPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lux-shimmer, .lux-heroglow, .lux-pulse, .lux-route, .lux-route-dot, .lux-star, .lux-glow::before { animation: none; }
+  .lux-stagger > * { opacity: 1; animation: none; }
+  [data-reveal].lux-in .lux-fieldlog-row, [data-reveal].lux-in .lux-feat { animation: none; }
+  .lux-feat, .lux-shine::after { transition: none; }
+  .lux-feat:hover { transform: none; }
+  .lux-progress { display: none; }
+}

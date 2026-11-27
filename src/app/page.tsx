@@ -49,6 +49,7 @@ const TIERS = [
 export default function LandingPage() {
   return (
     <div style={{ background: PAPER, color: BODY, fontFamily: "Inter, system-ui, -apple-system, sans-serif" }}>
+      <div className="lux-progress" aria-hidden><div className="lux-progress-fill" /></div>
 
       {/* Top bar */}
       <header style={{ borderBottom: `1px solid ${LINE}`, background: PAPER, position: "sticky", top: 0, zIndex: 50 }}>
@@ -72,9 +73,10 @@ export default function LandingPage() {
       {/* Hero: full-bleed aerial photo, copy panel low-left */}
       <section style={{ position: "relative", minHeight: "86vh", display: "flex", alignItems: "flex-end", overflow: "hidden" }}>
         <img className="lux-kenburns" src="/images/hero-neighborhood.jpg" alt="Aerial view of a housing subdivision" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+        <div className="lux-heroglow" aria-hidden />
         <div style={{ position: "relative", width: "100%", maxWidth: 1240, margin: "0 auto", padding: "clamp(2rem,5vw,4rem) clamp(1rem,4vw,2.5rem)" }}>
-          <div className="lux-rise" style={{ background: CHARCOAL, color: "#F3EFE7", maxWidth: 620, padding: "clamp(1.75rem,4vw,2.75rem)", border: "1px solid rgba(201,162,78,0.35)" }}>
-            <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#E3C078", margin: "0 0 18px" }}>FOR FAA PART 107 DRONE OPERATORS</p>
+          <div className="lux-rise lux-stagger" style={{ background: CHARCOAL, color: "#F3EFE7", maxWidth: 620, padding: "clamp(1.75rem,4vw,2.75rem)", border: "1px solid rgba(201,162,78,0.35)" }}>
+            <p className="lux-shimmer" style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#E3C078", margin: "0 0 18px" }}>FOR FAA PART 107 DRONE OPERATORS</p>
             <h1 style={{ fontSize: "clamp(2.2rem,4.6vw,3.6rem)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.02em", margin: "0 0 18px", color: "#F4EFE6" }}>
               The office for people who work in the sky.
             </h1>
@@ -110,7 +112,7 @@ export default function LandingPage() {
                 <span style={{ fontSize: 15, fontWeight: 600, color: INK }}>{j.client}</span>
                 <span style={{ fontSize: 14 }}>{j.type}</span>
                 <span style={{ fontSize: 14 }}>{j.pilot}</span>
-                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: INK }}>{j.status}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: INK, display: "inline-flex", alignItems: "center", gap: 7 }}>{j.status === "In Flight" && <span className="lux-pulse" aria-hidden />}{j.status}</span>
               </div>
             ))}
           </div>
@@ -128,7 +130,7 @@ export default function LandingPage() {
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))", columnGap: 56 }}>
           {FEATURES.map((f) => (
-            <div key={f.title} style={{ padding: "22px 0", borderTop: `1px solid ${LINE}` }}>
+            <div className="lux-feat" key={f.title} style={{ padding: "22px 0", borderTop: `1px solid ${LINE}` }}>
               <h3 style={{ fontSize: 17, fontWeight: 800, color: INK, margin: "0 0 8px" }}>{f.title}</h3>
               <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>{f.desc}</p>
             </div>
@@ -143,6 +145,7 @@ export default function LandingPage() {
           <h2 style={{ fontSize: "clamp(1.9rem,4vw,3rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.12, color: INK, margin: "0 0 40px" }}>
             Quote to paid, without the group text.
           </h2>
+          <div className="lux-route" aria-hidden style={{ margin: "-14px 0 38px" }}><span className="lux-route-dot" /></div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 36 }}>
             {FLOW.map((s, i) => (
               <div key={s.step}>
@@ -170,7 +173,7 @@ export default function LandingPage() {
           <figure key={t.name} style={{ margin: 0, padding: "34px 0", borderTop: `1px solid ${LINE}` }}>
             <div style={{ display: "flex", gap: 3, marginBottom: 16 }}>
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} style={{ width: 15, height: 15, fill: ACCENT, color: ACCENT }} />
+                <Star className="lux-star" key={i} style={{ width: 15, height: 15, fill: ACCENT, color: ACCENT, animationDelay: `${i * 0.18}s` }} />
               ))}
             </div>
             <blockquote style={{ fontSize: "clamp(1.25rem,2.4vw,1.6rem)", fontWeight: 600, lineHeight: 1.45, color: INK, margin: "0 0 18px" }}>
@@ -196,7 +199,7 @@ export default function LandingPage() {
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 40 }}>
             {TIERS.map((t) => (
-              <div key={t.title} style={{ borderTop: `2px solid ${INK}`, paddingTop: 18 }}>
+              <div className="lux-shine" key={t.title} style={{ borderTop: `2px solid ${INK}`, paddingTop: 18 }}>
                 <h3 style={{ fontSize: 19, fontWeight: 800, color: INK, margin: "0 0 14px" }}>{t.title}</h3>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                   {t.lines.map((l) => (
@@ -215,10 +218,10 @@ export default function LandingPage() {
       </section>
 
       {/* CTA over desert photo */}
-      <section>
-        <img src="/images/cta-desert.jpg" alt="Aerial view of desert survey land" style={{ display: "block", width: "100%", height: 220, objectFit: "cover" }} />
+      <section data-reveal>
+        <img className="lux-kenburns" src="/images/cta-desert.jpg" alt="Aerial view of desert survey land" style={{ display: "block", width: "100%", height: 220, objectFit: "cover" }} />
         <div style={{ background: CHARCOAL, color: "#F3EFE7" }}>
-          <div style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(3rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem)", textAlign: "center" }}>
+          <div className="lux-glow" style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(3rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem)", textAlign: "center" }}>
             <h2 style={{ fontSize: "clamp(1.9rem,4vw,2.8rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: "#F4EFE6", margin: "0 0 16px" }}>
               Spend less time at the desk. More time in the air.
             </h2>
@@ -254,6 +257,7 @@ export default function LandingPage() {
           <p style={{ margin: 0 }}>Photos: construction aerial, City of Cologne open data (dl-de/by-2-0), via Wikimedia Commons; desert aerial, ESO (CC BY 4.0), via Wikimedia Commons; subdivision aerial, CC0, via Wikimedia Commons.</p>
         </div>
       </footer>
+      <div className="lux-grain" aria-hidden />
       <ScrollFx />
     </div>
   );
