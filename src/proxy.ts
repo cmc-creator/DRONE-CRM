@@ -35,6 +35,7 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith("/api/webhooks") ||
     pathname.startsWith("/api/quotes") ||
     pathname.startsWith("/_next") ||
+    pathname.startsWith("/images") ||
     pathname.startsWith("/favicon");
 
   if (isPublic) {

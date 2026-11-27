@@ -2,6 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Check, ArrowRight } from "lucide-react";
+
+const INK = "#1E2732";
+const BODY = "#4B5769";
+const PAPER = "#FAF7F2";
+const LINE = "#E3DED4";
+const ACCENT = "#C75B26";
 
 const SERVICE_TYPES = [
   "Real Estate Photography",
@@ -16,9 +23,9 @@ const SERVICE_TYPES = [
 
 const BUDGET_RANGES = [
   "Under $500",
-  "$500 � $1,000",
-  "$1,000 � $2,500",
-  "$2,500 � $5,000",
+  "$500 - $1,000",
+  "$1,000 - $2,500",
+  "$2,500 - $5,000",
   "$5,000+",
   "Not sure yet",
 ];
@@ -80,44 +87,38 @@ export default function QuotePage() {
   return (
     <div
       style={{
-        fontFamily: "-apple-system, sans-serif",
-        background: "#04080f",
+        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        background: PAPER,
         minHeight: "100vh",
-        color: "#d8e8f4",
+        color: BODY,
         padding: "0",
       }}
     >
       {/* Header */}
       <header
         style={{
-          background: "linear-gradient(135deg,#080f1e,#0c1628)",
-          borderBottom: "1px solid rgba(0,212,255,0.12)",
-          padding: "20px 32px",
+          background: PAPER,
+          borderBottom: `1px solid ${LINE}`,
+          padding: "16px clamp(1rem,4vw,2rem)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
         }}
       >
-        <div>
-          <p
-            style={{
-              margin: 0,
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-              color: "#00d4ff",
-            }}
-          >
-            NyxAerial
-          </p>
-          <p style={{ margin: 0, fontSize: 13, color: "rgba(216,232,244,0.5)" }}>
-            nationwide drone pilot network
-          </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{ width: 34, height: 34, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
+          <div>
+            <p style={{ margin: 0, fontSize: 15, fontWeight: 800, color: INK, lineHeight: 1.15 }}>
+              NyxAerial
+            </p>
+            <p style={{ margin: 0, fontSize: 12, color: BODY }}>
+              nationwide drone pilot network
+            </p>
+          </div>
         </div>
         <a
           href="https://nyxaerial.com"
-          style={{ fontSize: 13, color: "#00d4ff", textDecoration: "none" }}
+          style={{ fontSize: 13.5, fontWeight: 600, color: ACCENT, textDecoration: "none" }}
         >
           nyxaerial.com
         </a>
@@ -131,9 +132,9 @@ export default function QuotePage() {
           /* -- Success state -- */
           <div
             style={{
-              background: "#080f1e",
-              border: "1px solid rgba(0,212,255,0.2)",
-              borderRadius: 16,
+              background: "#fff",
+              border: `1px solid ${LINE}`,
+              borderRadius: 8,
               padding: "48px 40px",
               textAlign: "center",
             }}
@@ -143,23 +144,22 @@ export default function QuotePage() {
                 width: 64,
                 height: 64,
                 borderRadius: "50%",
-                background: "rgba(0,212,255,0.1)",
-                border: "1px solid rgba(0,212,255,0.3)",
+                background: PAPER,
+                border: `1px solid ${LINE}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 margin: "0 auto 24px",
-                fontSize: 28,
               }}
             >
-              ?
+              <Check style={{ width: 30, height: 30, color: ACCENT }} />
             </div>
             <h2
-              style={{ margin: "0 0 12px", fontSize: 24, fontWeight: 900, color: "#d8e8f4" }}
+              style={{ margin: "0 0 12px", fontSize: 24, fontWeight: 900, color: INK }}
             >
               Quote Request Received!
             </h2>
-            <p style={{ color: "rgba(216,232,244,0.65)", lineHeight: 1.6, margin: "0 0 32px" }}>
+            <p style={{ color: BODY, lineHeight: 1.6, margin: "0 0 32px" }}>
               Thanks, {form.name.split(" ")[0]}! Our team will review your request and
               get back to you within 1 business day.
             </p>
@@ -167,11 +167,11 @@ export default function QuotePage() {
               href="https://nyxaerial.com"
               style={{
                 display: "inline-block",
-                background: "#00d4ff",
-                color: "#04080f",
-                fontWeight: 900,
+                background: ACCENT,
+                color: "#fff",
+                fontWeight: 700,
                 padding: "12px 28px",
-                borderRadius: 8,
+                borderRadius: 4,
                 textDecoration: "none",
                 fontSize: 14,
               }}
@@ -188,12 +188,13 @@ export default function QuotePage() {
                   margin: "0 0 8px",
                   fontSize: 32,
                   fontWeight: 900,
-                  color: "#d8e8f4",
+                  letterSpacing: "-0.02em",
+                  color: INK,
                 }}
               >
                 Request a Quote
               </h1>
-              <p style={{ margin: 0, color: "rgba(216,232,244,0.55)", fontSize: 15 }}>
+              <p style={{ margin: 0, color: BODY, fontSize: 15, lineHeight: 1.65 }}>
                 Tell us about your aerial photography or drone services need. We&apos;ll
                 match you with a certified pilot in your area.
               </p>
@@ -202,9 +203,9 @@ export default function QuotePage() {
             <form
               onSubmit={handleSubmit}
               style={{
-                background: "#080f1e",
-                border: "1px solid rgba(0,212,255,0.12)",
-                borderRadius: 16,
+                background: "#fff",
+                border: `1px solid ${LINE}`,
+                borderRadius: 8,
                 padding: "32px",
                 display: "flex",
                 flexDirection: "column",
@@ -213,7 +214,7 @@ export default function QuotePage() {
             >
               {/* Name + Email */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <Field label="Full Name *" required>
+                <Field label="Full Name" required>
                   <input
                     name="name"
                     required
@@ -223,7 +224,7 @@ export default function QuotePage() {
                     style={inputStyle}
                   />
                 </Field>
-                <Field label="Email Address *" required>
+                <Field label="Email Address" required>
                   <input
                     name="email"
                     type="email"
@@ -290,7 +291,7 @@ export default function QuotePage() {
                   onChange={handleChange}
                   style={inputStyle}
                 >
-                  <option value="">� Select a service type �</option>
+                  <option value="">Select a service type</option>
                   {SERVICE_TYPES.map((s) => (
                     <option key={s} value={s}>
                       {s}
@@ -306,7 +307,7 @@ export default function QuotePage() {
                   value={form.description}
                   onChange={handleChange}
                   rows={4}
-                  placeholder="Tell us about your project � location details, timeline, deliverables needed, etc."
+                  placeholder="Tell us about your project - location details, timeline, deliverables needed, etc."
                   style={{ ...inputStyle, resize: "vertical" }}
                 />
               </Field>
@@ -319,7 +320,7 @@ export default function QuotePage() {
                   onChange={handleChange}
                   style={inputStyle}
                 >
-                  <option value="">� Select a range �</option>
+                  <option value="">Select a range</option>
                   {BUDGET_RANGES.map((b) => (
                     <option key={b} value={b}>
                       {b}
@@ -329,29 +330,31 @@ export default function QuotePage() {
               </Field>
 
               {error && (
-                <p style={{ color: "#ef4444", fontSize: 14, margin: 0 }}>{error}</p>
+                <p style={{ color: "#B3261E", fontSize: 14, margin: 0 }}>{error}</p>
               )}
 
               <button
                 type="submit"
                 disabled={submitting}
                 style={{
-                  background: submitting ? "rgba(0,212,255,0.4)" : "#00d4ff",
-                  color: "#04080f",
+                  background: submitting ? "rgba(199,91,38,0.45)" : ACCENT,
+                  color: "#fff",
                   border: "none",
-                  borderRadius: 8,
+                  borderRadius: 4,
                   padding: "14px 28px",
                   fontSize: 15,
-                  fontWeight: 900,
+                  fontWeight: 700,
                   cursor: submitting ? "not-allowed" : "pointer",
-                  letterSpacing: 0.5,
-                  transition: "opacity 0.2s",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 9,
                 }}
               >
-                {submitting ? "Submitting�" : "Submit Quote Request ?"}
+                {submitting ? "Submitting..." : (<>Submit Quote Request <ArrowRight style={{ width: 16, height: 16 }} /></>)}
               </button>
 
-              <p style={{ margin: 0, fontSize: 12, color: "rgba(216,232,244,0.35)", textAlign: "center" }}>
+              <p style={{ margin: 0, fontSize: 12, color: BODY, textAlign: "center" }}>
                 We typically respond within 1 business day. No spam, ever.
               </p>
             </form>
@@ -364,15 +367,15 @@ export default function QuotePage() {
             marginTop: 40,
             textAlign: "center",
             fontSize: 12,
-            color: "rgba(216,232,244,0.25)",
+            color: BODY,
           }}
         >
           NyxAerial &middot;{" "}
-          <Link href="https://nyxaerial.com" style={{ color: "#00d4ff" }}>
+          <Link href="https://nyxaerial.com" style={{ color: ACCENT }}>
             nyxaerial.com
           </Link>{" "}
           &middot; Powered by{" "}
-          <span style={{ color: "#a78bfa" }}>NyxAerial</span>
+          <span style={{ color: INK, fontWeight: 600 }}>NyxAerial</span>
         </p>
       </main>
     </div>
@@ -398,11 +401,11 @@ function Field({
           fontWeight: 700,
           letterSpacing: 1,
           textTransform: "uppercase",
-          color: "rgba(0,212,255,0.6)",
+          color: BODY,
         }}
       >
         {label}
-        {required && <span style={{ color: "#ef4444", marginLeft: 2 }}>*</span>}
+        {required && <span style={{ color: "#B3261E", marginLeft: 2 }}>*</span>}
       </span>
       {children}
     </label>
@@ -410,11 +413,11 @@ function Field({
 }
 
 const inputStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.04)",
-  border: "1px solid rgba(0,212,255,0.15)",
-  borderRadius: 8,
+  background: "#fff",
+  border: "1px solid #E3DED4",
+  borderRadius: 4,
   padding: "10px 14px",
-  color: "#d8e8f4",
+  color: "#1E2732",
   fontSize: 14,
   outline: "none",
   width: "100%",

@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { Check, Zap, Building2, Rocket, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
+
+const INK = "#1E2732";
+const BODY = "#4B5769";
+const PAPER = "#FAF7F2";
+const LINE = "#E3DED4";
+const ACCENT = "#C75B26";
+const CHARCOAL = "#20262E";
 
 const TIERS = [
   {
@@ -7,12 +14,10 @@ const TIERS = [
     price: "$49",
     period: "/mo",
     tagline: "For independent FAA Part 107 pilots",
-    icon: Zap,
-    color: "#00d4ff",
     popular: false,
     features: [
       "1 admin user + 1 pilot portal",
-      "Job creation & lifecycle tracking",
+      "Job creation and lifecycle tracking",
       "Client portal (up to 5 clients)",
       "Invoice generation + Stripe payments",
       "Compliance document tracking",
@@ -27,9 +32,7 @@ const TIERS = [
     name: "Network",
     price: "$149",
     period: "/mo",
-    tagline: "For regional networks of 2–15 pilots",
-    icon: Building2,
-    color: "#a78bfa",
+    tagline: "For regional networks of 2-15 pilots",
     popular: true,
     features: [
       "Everything in Solo",
@@ -49,9 +52,7 @@ const TIERS = [
     name: "Enterprise",
     price: "$399",
     period: "/mo",
-    tagline: "For large fleets & national operators",
-    icon: Rocket,
-    color: "#f59e0b",
+    tagline: "For large fleets and national operators",
     popular: false,
     features: [
       "Everything in Network",
@@ -72,7 +73,7 @@ const ADD_ONS = [
   { name: "Extra pilot seats (Solo)", price: "$10 / pilot / mo" },
   { name: "SMS notifications (Twilio)", price: "$19 / mo" },
   { name: "Dedicated onboarding session", price: "$299 one-time" },
-  { name: "White-label setup & deploy", price: "$500 – $1,500 one-time" },
+  { name: "White-label setup and deploy", price: "$500 - $1,500 one-time" },
   { name: "Custom feature build", price: "Scoped quote" },
 ];
 
@@ -85,281 +86,164 @@ const USE_CASES = [
   { type: "Nationwide Fleet Operator", desc: "Full multi-portal platform with separate admin, pilot, and client roles." },
 ];
 
+const FAQS = [
+  { q: "Can I try it before committing?", a: "Yes. Request a demo instance and we will spin up a seeded environment so you can click through every feature before any payment." },
+  { q: "Do I need to be a developer to set it up?", a: "No. White-label setup is handled by NyxAerial. We configure your branding, connect your domain, and hand you the keys." },
+  { q: "What does white-label actually mean?", a: "Your company name, logo, colors, and domain. Zero NyxAerial branding visible to your clients or pilots, unless you want it." },
+  { q: "Can I switch tiers later?", a: "Yes, at any time. Upgrades are prorated. No contracts required on monthly plans." },
+  { q: "Is the data mine?", a: "Completely. Your Neon PostgreSQL database is yours. Export everything as CSV at any time from the built-in export tools." },
+];
+
 export default function PricingPage() {
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: "linear-gradient(135deg, #0a0f1e 0%, #0d1b2a 50%, #0a1628 100%)" }}
-    >
+    <div style={{ background: PAPER, color: BODY, fontFamily: "Inter, system-ui, -apple-system, sans-serif", minHeight: "100vh" }}>
+
       {/* Header */}
-      <div className="border-b" style={{ borderColor: "rgba(0,212,255,0.1)" }}>
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div
-              className="font-black tracking-widest uppercase text-sm"
-              style={{ color: "#00d4ff" }}
-            >
-              NyxAerial
-            </div>
+      <header style={{ borderBottom: `1px solid ${LINE}`, background: PAPER }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", padding: "0 clamp(1rem,4vw,2rem)", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <div style={{ width: 34, height: 34, background: ACCENT, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, borderRadius: 4 }}>N</div>
+            <span style={{ fontWeight: 800, fontSize: 16, color: INK }}>NyxAerial</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/quote"
-              className="text-sm"
-              style={{ color: "rgba(0,212,255,0.6)" }}
-            >
-              Get a Quote
-            </Link>
-            <Link
-              href="/login"
-              className="text-sm px-4 py-1.5 rounded-lg border font-medium"
-              style={{ borderColor: "rgba(0,212,255,0.3)", color: "#00d4ff" }}
-            >
-              Log In
-            </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <Link href="/quote" style={{ fontSize: 14, fontWeight: 500, padding: "8px 14px", color: BODY, textDecoration: "none" }}>Get a Quote</Link>
+            <Link href="/login" style={{ fontSize: 14, fontWeight: 700, padding: "9px 18px", background: ACCENT, color: "#fff", textDecoration: "none", borderRadius: 4 }}>Log In</Link>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-20 space-y-24">
+      <main style={{ maxWidth: 1120, margin: "0 auto", padding: "clamp(3rem,6vw,5rem) clamp(1rem,4vw,2rem) 0" }}>
 
         {/* Hero */}
-        <div className="text-center space-y-5">
-          <div
-            className="inline-block text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full border mb-2"
-            style={{ borderColor: "rgba(0,212,255,0.3)", color: "#00d4ff", background: "rgba(0,212,255,0.05)" }}
-          >
-            Simple, Transparent Pricing
-          </div>
-          <h1
-            className="text-5xl font-black tracking-tight"
-            style={{ color: "#e2e8f0" }}
-          >
-            Built for drone operators.
-            <br />
-            <span style={{ color: "#00d4ff" }}>Priced like one.</span>
+        <div style={{ maxWidth: 720, marginBottom: 56 }}>
+          <p style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: ACCENT, margin: "0 0 16px" }}>PRICING</p>
+          <h1 style={{ fontSize: "clamp(2.1rem,4.5vw,3.4rem)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.08, color: INK, margin: "0 0 18px" }}>
+            Priced the way operators think: by the month, out in the open.
           </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: "rgba(148,163,184,0.8)" }}>
-            The only CRM engineered specifically for drone service businesses.
-            White-label ready. Deploy under your brand for any drone operation.
+          <p style={{ fontSize: 16.5, lineHeight: 1.7, margin: "0 0 12px" }}>
+            Three plans for drone service businesses, white-label ready from day one. Run it under your own brand, for any size of operation.
           </p>
-          <p className="text-sm" style={{ color: "rgba(0,212,255,0.5)" }}>
-            Annual plans available: 2 months free (pay for 10, get 12)
+          <p style={{ fontSize: 14, color: ACCENT, fontWeight: 600, margin: 0 }}>
+            Annual plans: 2 months free (pay for 10, get 12).
           </p>
         </div>
 
-        {/* Pricing tiers */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TIERS.map((tier) => {
-            const Icon = tier.icon;
-            return (
-              <div
-                key={tier.name}
-                className="relative rounded-2xl p-8 flex flex-col gap-6"
-                style={{
-                  background: tier.popular
-                    ? "linear-gradient(135deg, rgba(167,139,250,0.1), rgba(0,212,255,0.05))"
-                    : "rgba(255,255,255,0.03)",
-                  border: tier.popular
-                    ? "1px solid rgba(167,139,250,0.4)"
-                    : "1px solid rgba(0,212,255,0.1)",
-                }}
-              >
-                {tier.popular && (
-                  <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold tracking-widest uppercase px-4 py-1 rounded-full"
-                    style={{ background: "#a78bfa", color: "#fff" }}
-                  >
-                    Most Popular
-                  </div>
-                )}
-
-                <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <div
-                      className="p-2 rounded-lg"
-                      style={{ background: `${tier.color}15` }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: tier.color }} />
-                    </div>
-                    <span className="font-bold text-lg" style={{ color: tier.color }}>
-                      {tier.name}
-                    </span>
-                  </div>
-                  <div className="flex items-end gap-1 mb-1">
-                    <span className="text-4xl font-black" style={{ color: "#e2e8f0" }}>
-                      {tier.price}
-                    </span>
-                    <span className="text-sm pb-1" style={{ color: "rgba(148,163,184,0.6)" }}>
-                      {tier.period}
-                    </span>
-                  </div>
-                  <p className="text-sm" style={{ color: "rgba(148,163,184,0.6)" }}>
-                    {tier.tagline}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5 flex-1">
-                  {tier.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm" style={{ color: "rgba(226,232,240,0.85)" }}>
-                      <Check className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: tier.color }} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={tier.ctaHref}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90"
-                  style={
-                    tier.popular
-                      ? { background: "#a78bfa", color: "#fff" }
-                      : { background: `${tier.color}15`, color: tier.color, border: `1px solid ${tier.color}30` }
-                  }
-                >
-                  {tier.cta} <ArrowRight className="w-4 h-4" />
-                </a>
+        {/* Tiers: editorial columns */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 0, borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, marginBottom: 72 }}>
+          {TIERS.map((tier) => (
+            <div key={tier.name} style={{ padding: "34px 30px 38px", borderLeft: `1px solid ${LINE}`, borderTop: tier.popular ? `3px solid ${ACCENT}` : "3px solid transparent", background: tier.popular ? "#fff" : "transparent", display: "flex", flexDirection: "column" }}>
+              {tier.popular && (
+                <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.16em", color: ACCENT, margin: "0 0 10px" }}>MOST POPULAR</p>
+              )}
+              <h2 style={{ fontSize: 20, fontWeight: 800, color: INK, margin: "0 0 6px" }}>{tier.name}</h2>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 3, marginBottom: 6 }}>
+                <span style={{ fontSize: 44, fontWeight: 900, letterSpacing: "-0.02em", color: INK, lineHeight: 1 }}>{tier.price}</span>
+                <span style={{ fontSize: 15, color: BODY }}>{tier.period}</span>
               </div>
-            );
-          })}
+              <p style={{ fontSize: 14, margin: "0 0 24px" }}>{tier.tagline}</p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 30px", flex: 1 }}>
+                {tier.features.map((f) => (
+                  <li key={f} style={{ display: "flex", gap: 10, fontSize: 14, lineHeight: 1.55, padding: "6px 0", color: BODY }}>
+                    <Check style={{ width: 16, height: 16, color: ACCENT, flexShrink: 0, marginTop: 2 }} />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <a href={tier.ctaHref} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 20px", borderRadius: 4, fontWeight: 700, fontSize: 14, textDecoration: "none", background: tier.popular ? ACCENT : "transparent", color: tier.popular ? "#fff" : INK, border: tier.popular ? `1px solid ${ACCENT}` : `1px solid ${INK}` }}>
+                {tier.cta} <ArrowRight style={{ width: 15, height: 15 }} />
+              </a>
+            </div>
+          ))}
         </div>
 
-        {/* Setup fee callout */}
-        <div
-          className="rounded-2xl p-8 text-center"
-          style={{ background: "rgba(0,212,255,0.04)", border: "1px solid rgba(0,212,255,0.12)" }}
-        >
-          <h2 className="text-xl font-bold mb-2" style={{ color: "#e2e8f0" }}>
-            White-Label Setup Fee
-          </h2>
-          <p className="max-w-xl mx-auto text-sm mb-4" style={{ color: "rgba(148,163,184,0.7)" }}>
-            One-time fee covers your custom branding deployment — your logo, colors, company name,
-            email sender domain, and custom subdomain. Paid once. Yours forever.
-          </p>
-          <div className="text-2xl font-black" style={{ color: "#00d4ff" }}>$500 – $1,500</div>
-          <div className="text-sm mt-1" style={{ color: "rgba(0,212,255,0.5)" }}>
-            one-time · scope depends on customization depth
+        {/* White-label setup fee */}
+        <div style={{ background: "#fff", border: `1px solid ${LINE}`, padding: "clamp(1.75rem,4vw,2.5rem)", marginBottom: 72, display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ maxWidth: 560 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: INK, margin: "0 0 8px" }}>White-Label Setup Fee</h2>
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>
+              One-time fee covers your custom branding deployment: your logo, colors, company name, email sender domain, and custom subdomain. Paid once. Yours forever.
+            </p>
+          </div>
+          <div style={{ textAlign: "right" }}>
+            <div style={{ fontSize: 30, fontWeight: 900, color: INK, letterSpacing: "-0.01em" }}>$500 - $1,500</div>
+            <div style={{ fontSize: 13, color: BODY }}>one-time, scope depends on customization depth</div>
           </div>
         </div>
 
         {/* Add-ons */}
-        <div>
-          <h2 className="text-2xl font-bold text-center mb-8" style={{ color: "#e2e8f0" }}>
-            Add-Ons
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div style={{ marginBottom: 72 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 900, letterSpacing: "-0.01em", color: INK, margin: "0 0 8px" }}>Add-Ons</h2>
+          <p style={{ fontSize: 14.5, margin: "0 0 12px" }}>Bolt on only what your operation needs.</p>
+          <div>
             {ADD_ONS.map((a) => (
-              <div
-                key={a.name}
-                className="rounded-xl p-5 flex items-center justify-between gap-4"
-                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(0,212,255,0.08)" }}
-              >
-                <span className="text-sm" style={{ color: "rgba(226,232,240,0.8)" }}>{a.name}</span>
-                <span className="text-sm font-bold whitespace-nowrap" style={{ color: "#00d4ff" }}>{a.price}</span>
+              <div key={a.name} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 20, padding: "15px 0", borderTop: `1px solid ${LINE}` }}>
+                <span style={{ fontSize: 15, color: INK, fontWeight: 600 }}>{a.name}</span>
+                <span style={{ fontSize: 15, fontWeight: 800, color: ACCENT, whiteSpace: "nowrap" }}>{a.price}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Use cases */}
-        <div>
-          <h2 className="text-2xl font-bold text-center mb-3" style={{ color: "#e2e8f0" }}>
-            Built for every drone business model
-          </h2>
-          <p className="text-center text-sm mb-10" style={{ color: "rgba(148,163,184,0.6)" }}>
-            One platform, six deployment types. Rebrand it and ship it in days.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {USE_CASES.map((uc) => (
-              <div
-                key={uc.type}
-                className="rounded-xl p-6"
-                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(0,212,255,0.08)" }}
-              >
-                <p className="font-bold text-sm mb-1.5" style={{ color: "#00d4ff" }}>{uc.type}</p>
-                <p className="text-sm" style={{ color: "rgba(148,163,184,0.7)" }}>{uc.desc}</p>
+        <div style={{ marginBottom: 72 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 900, letterSpacing: "-0.01em", color: INK, margin: "0 0 8px" }}>Built for every drone business model</h2>
+          <p style={{ fontSize: 14.5, margin: "0 0 12px" }}>One platform, six ways to run it. Rebrand it and ship it in days.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", columnGap: 48 }}>
+            {USE_CASES.map((uc, i) => (
+              <div key={uc.type} style={{ display: "flex", gap: 16, padding: "18px 0", borderTop: `1px solid ${LINE}` }}>
+                <span style={{ fontSize: 20, fontWeight: 900, color: ACCENT, lineHeight: 1.2 }}>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: INK, margin: "0 0 4px" }}>{uc.type}</p>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{uc.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* FAQ */}
-        <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl font-bold text-center mb-8" style={{ color: "#e2e8f0" }}>
-            Common Questions
-          </h2>
-          {[
-            {
-              q: "Can I try it before committing?",
-              a: "Yes — request a demo instance and we'll spin up a seeded environment so you can click through every feature before any payment.",
-            },
-            {
-              q: "Do I need to be a developer to set it up?",
-              a: "No. White-label setup is handled by NyxAerial — we configure your branding, connect your domain, and hand you the keys.",
-            },
-            {
-              q: "What does 'white-label' actually mean?",
-              a: "Your company name, logo, colors, and domain — zero NyxAerial branding visible to your clients or pilots unless you want it.",
-            },
-            {
-              q: "Can I switch tiers later?",
-              a: "Yes, at any time. Upgrades are prorated. No contracts required on monthly plans.",
-            },
-            {
-              q: "Is the data mine?",
-              a: "Completely. Your Neon PostgreSQL database is yours. Export everything as CSV at any time from the built-in export tools.",
-            },
-          ].map(({ q, a }) => (
-            <div
-              key={q}
-              className="rounded-xl p-6"
-              style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(0,212,255,0.08)" }}
-            >
-              <p className="font-semibold text-sm mb-2" style={{ color: "#e2e8f0" }}>{q}</p>
-              <p className="text-sm" style={{ color: "rgba(148,163,184,0.7)" }}>{a}</p>
-            </div>
-          ))}
+        <div style={{ maxWidth: 760, marginBottom: 72 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 900, letterSpacing: "-0.01em", color: INK, margin: "0 0 12px" }}>Common Questions</h2>
+          <div>
+            {FAQS.map((f) => (
+              <div key={f.q} style={{ padding: "20px 0", borderTop: `1px solid ${LINE}` }}>
+                <p style={{ fontSize: 15.5, fontWeight: 700, color: INK, margin: "0 0 6px" }}>{f.q}</p>
+                <p style={{ fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
+      </main>
 
-        {/* CTA */}
-        <div
-          className="rounded-2xl p-12 text-center"
-          style={{ background: "linear-gradient(135deg, rgba(0,212,255,0.08), rgba(167,139,250,0.06))", border: "1px solid rgba(0,212,255,0.15)" }}
-        >
-          <h2 className="text-3xl font-black mb-3" style={{ color: "#e2e8f0" }}>
-            Ready to launch?
-          </h2>
-          <p className="text-sm mb-8 max-w-md mx-auto" style={{ color: "rgba(148,163,184,0.7)" }}>
-            Email us and we'll get your instance configured within 48 hours.
+      {/* CTA */}
+      <section style={{ background: CHARCOAL, color: "#F3EFE7" }}>
+        <div style={{ maxWidth: 760, margin: "0 auto", padding: "clamp(3rem,6vw,4rem) clamp(1rem,4vw,2rem)", textAlign: "center" }}>
+          <h2 style={{ fontSize: "clamp(1.7rem,3.6vw,2.4rem)", fontWeight: 900, letterSpacing: "-0.02em", color: "#fff", margin: "0 0 12px" }}>Ready to launch?</h2>
+          <p style={{ fontSize: 15.5, lineHeight: 1.7, color: "rgba(243,239,231,0.75)", margin: "0 auto 30px", maxWidth: 460 }}>
+            Email us and we will have your instance configured within 48 hours.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="mailto:ops@nyxaerial.com?subject=I%27m interested in NyxAerial"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-bold text-sm"
-              style={{ background: "#00d4ff", color: "#0a0f1e" }}
-            >
-              Get Started <ArrowRight className="w-4 h-4" />
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <a href="mailto:ops@nyxaerial.com?subject=I%27m interested in NyxAerial" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: ACCENT, color: "#fff", fontWeight: 700, fontSize: 15, padding: "13px 28px", borderRadius: 4, textDecoration: "none" }}>
+              Get Started <ArrowRight style={{ width: 16, height: 16 }} />
             </a>
-            <Link
-              href="/quote"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl font-bold text-sm border"
-              style={{ borderColor: "rgba(0,212,255,0.3)", color: "#00d4ff" }}
-            >
+            <Link href="/quote" style={{ display: "inline-flex", alignItems: "center", fontWeight: 600, fontSize: 15, padding: "13px 28px", borderRadius: 4, color: "#fff", border: "1px solid rgba(255,255,255,0.45)", textDecoration: "none" }}>
               Request a Demo
             </Link>
           </div>
         </div>
+      </section>
 
-        {/* Footer */}
-        <div className="text-center border-t pt-8" style={{ borderColor: "rgba(0,212,255,0.08)" }}>
-          <p className="text-xs" style={{ color: "rgba(0,212,255,0.3)" }}>
-            © 2026 NyxCollective LLC™ · NyxAerial™ is a trademark of NyxCollective LLC ·{" "}
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-            {" · "}
-            <Link href="/terms" className="hover:underline">Terms</Link>
+      {/* Footer */}
+      <footer style={{ background: CHARCOAL, borderTop: "1px solid rgba(255,255,255,0.12)" }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", padding: "24px clamp(1rem,4vw,2rem)", textAlign: "center", fontSize: 12.5, color: "rgba(243,239,231,0.5)" }}>
+          <p style={{ margin: 0 }}>
+            &copy; 2026 NyxCollective LLC&trade; &middot; NyxAerial&trade; is a trademark of NyxCollective LLC &middot;{" "}
+            <Link href="/privacy" style={{ color: "inherit" }}>Privacy</Link>
+            {" "}&middot;{" "}
+            <Link href="/terms" style={{ color: "inherit" }}>Terms</Link>
           </p>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
